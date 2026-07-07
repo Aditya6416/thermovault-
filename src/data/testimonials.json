@@ -1,0 +1,16 @@
+[
+  {
+    "name": "Rahul",
+    "company": "cold storage ",
+    "rating": 5,
+    "testimonial": "good service ",
+    "photo": "/images/logo.png"
+  },
+  {
+    "name": "rahul singh",
+    "company": "dairy farm owner ",
+    "rating": 5,
+    "testimonial": "well done ",
+    "photo": "/images/logo.png"
+  }
+]

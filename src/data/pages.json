@@ -1,0 +1,41 @@
+{
+  "about": {
+    "hero_title": "About ThermoVault Systems [TEST-EDIT] 1234 3456",
+    "hero_subtitle": "Engineering Reliable Cold Chain Infrastructure [test]",
+    "hero_description": "ThermoVault Systems is a leading cold chain engineering company specializing in the design, supply, installation and maintenance of advanced cold storage. [TEST-EDIT]",
+    "founder_name": "Omkar Naikade",
+    "founder_title": "Founder, ThermoVault Systems",
+    "founder_quote": "ThermoVault Systems was built on a simple belief — every business deserves reliable cold chain solutions backed by engineering excellence and honest service new.",
+    "founder_message_1": "We started this journey in 2026 with a vision to deliver customized, energy-efficient and future-ready cold storage solutions that help businesses grow without compromising on quality new.",
+    "founder_message_2": "Our commitment is to build long-term partnerships by delivering projects that are dependable, efficient and designed for performance new."
+  },
+  "subsidy": {
+    "hero_title": "Capital Subsidy Eligibility & Assistance",
+    "hero_description": "We assist growers, FPOs, and businesses in securing credit-linked capital back-ended subsidies for cold storage projects.",
+    "scheme1_title": "NHB (National Horticulture Board)",
+    "scheme1_description": "Capital investment subsidy scheme for construction/expansion/modernization of cold storage and primary processing units.new new ",
+    "scheme2_title": "MIDH (Mission for Integrated Development of Horticulture)",
+    "scheme2_description": "Assistance for cold chain infrastructure, packhouses, ripening chambers, and refrigerated transport vehicles.new new "
+  },
+  "careers": {
+    "hero_title": "Join Our Engineering Team",
+    "hero_description": "Build the future of clean, efficient, and reliable thermal storage solutions across India.",
+    "jobs": [
+      {
+        "id": "thermal-enginner",
+        "title": "thermal enginner",
+        "dept": "Engineering",
+        "location": "pune ",
+        "type": "Full-Time",
+        "experience": "2",
+        "desc": "thermal ",
+        "responsibilities": [
+          "thermal duties "
+        ],
+        "requirements": [
+          "B.E in Mechanical Engineering "
+        ]
+      }
+    ]
+  }
+}

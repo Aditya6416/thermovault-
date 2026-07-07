@@ -1,0 +1,290 @@
+[
+  {
+    "id": "project-1783361109147",
+    "name": "Automated Test Project 112",
+    "clientName": "Automated Test Client",
+    "clientEmail": "info@thermovaultsystems.com",
+    "milestones": [
+      {
+        "title": "Free Consultation",
+        "date": "Oct 12, 2025",
+        "status": "completed",
+        "description": "Requirements analysis, capacity estimates, and thermal sizing calculation."
+      },
+      {
+        "title": "Site Assessment & Design [UPDATED-MILESTONE]",
+        "date": "Nov 05, 2025",
+        "status": "completed",
+        "description": "CAD layout drafting and 120mm PUF panel thickness specifications map. [TEST-TRACKER]"
+      },
+      {
+        "title": "Manufacturing & Installation",
+        "date": "Est. Dec 05, 2025",
+        "status": "completed",
+        "description": "Assembly of Copeland Scroll compressor, piping leak checks, and wall panel joints rigging."
+      },
+      {
+        "title": "Testing & Handover",
+        "date": "Est. Dec 15, 2025",
+        "status": "upcoming",
+        "description": "Pull-down test, electric defrost testing, IoT controller calibration, and handover."
+      }
+    ]
+  },
+  {
+    "id": "project-1783361196643",
+    "name": "Automated Test Project 999",
+    "clientName": "Automated Test Client",
+    "clientEmail": "info@thermovaultsystems.com",
+    "milestones": [
+      {
+        "title": "Free Consultation",
+        "date": "Oct 12, 2025",
+        "status": "completed",
+        "description": "Requirements analysis, capacity estimates, and thermal sizing calculation."
+      },
+      {
+        "title": "Site Assessment & Design [UPDATED-MILESTONE]",
+        "date": "Nov 05, 2025",
+        "status": "current",
+        "description": "CAD layout drafting and 120mm PUF panel thickness specifications map. [TEST-TRACKER]"
+      },
+      {
+        "title": "Manufacturing & Installation",
+        "date": "Est. Dec 05, 2025",
+        "status": "upcoming",
+        "description": "Assembly of Copeland Scroll compressor, piping leak checks, and wall panel joints rigging."
+      },
+      {
+        "title": "Testing & Handover",
+        "date": "Est. Dec 15, 2025",
+        "status": "upcoming",
+        "description": "Pull-down test, electric defrost testing, IoT controller calibration, and handover."
+      }
+    ]
+  },
+  {
+    "id": "project-1783361311910",
+    "name": "Automated Test Project 999",
+    "clientName": "Automated Test Client",
+    "clientEmail": "info@thermovaultsystems.com",
+    "milestones": [
+      {
+        "title": "Free Consultation",
+        "date": "Oct 12, 2025",
+        "status": "completed",
+        "description": "Requirements analysis, capacity estimates, and thermal sizing calculation."
+      },
+      {
+        "title": "Site Assessment & Design [UPDATED-MILESTONE]",
+        "date": "Nov 05, 2025",
+        "status": "current",
+        "description": "CAD layout drafting and 120mm PUF panel thickness specifications map. [TEST-TRACKER]"
+      },
+      {
+        "title": "Manufacturing & Installation",
+        "date": "Est. Dec 05, 2025",
+        "status": "upcoming",
+        "description": "Assembly of Copeland Scroll compressor, piping leak checks, and wall panel joints rigging."
+      },
+      {
+        "title": "Testing & Handover",
+        "date": "Est. Dec 15, 2025",
+        "status": "upcoming",
+        "description": "Pull-down test, electric defrost testing, IoT controller calibration, and handover."
+      }
+    ]
+  },
+  {
+    "id": "project-1783361398449",
+    "name": "Automated Test Project 999",
+    "clientName": "Automated Test Client",
+    "clientEmail": "info@thermovaultsystems.com",
+    "milestones": [
+      {
+        "title": "Free Consultation",
+        "date": "Oct 12, 2025",
+        "status": "completed",
+        "description": "Requirements analysis, capacity estimates, and thermal sizing calculation."
+      },
+      {
+        "title": "Site Assessment & Design [UPDATED-MILESTONE]",
+        "date": "Nov 05, 2025",
+        "status": "current",
+        "description": "CAD layout drafting and 120mm PUF panel thickness specifications map. [TEST-TRACKER]"
+      },
+      {
+        "title": "Manufacturing & Installation",
+        "date": "Est. Dec 05, 2025",
+        "status": "upcoming",
+        "description": "Assembly of Copeland Scroll compressor, piping leak checks, and wall panel joints rigging."
+      },
+      {
+        "title": "Testing & Handover",
+        "date": "Est. Dec 15, 2025",
+        "status": "upcoming",
+        "description": "Pull-down test, electric defrost testing, IoT controller calibration, and handover."
+      }
+    ]
+  },
+  {
+    "id": "project-1783361551625",
+    "name": "Automated Test Project 999",
+    "clientName": "Automated Test Client",
+    "clientEmail": "info@thermovaultsystems.com",
+    "milestones": [
+      {
+        "title": "Free Consultation",
+        "date": "Oct 12, 2025",
+        "status": "completed",
+        "description": "Requirements analysis, capacity estimates, and thermal sizing calculation."
+      },
+      {
+        "title": "Site Assessment & Design [UPDATED-MILESTONE]",
+        "date": "Nov 05, 2025",
+        "status": "current",
+        "description": "CAD layout drafting and 120mm PUF panel thickness specifications map. [TEST-TRACKER]"
+      },
+      {
+        "title": "Manufacturing & Installation",
+        "date": "Est. Dec 05, 2025",
+        "status": "upcoming",
+        "description": "Assembly of Copeland Scroll compressor, piping leak checks, and wall panel joints rigging."
+      },
+      {
+        "title": "Testing & Handover",
+        "date": "Est. Dec 15, 2025",
+        "status": "upcoming",
+        "description": "Pull-down test, electric defrost testing, IoT controller calibration, and handover."
+      }
+    ]
+  },
+  {
+    "id": "project-1783363589255",
+    "name": "Automated Test Project 999",
+    "clientName": "Automated Test Client",
+    "clientEmail": "info@thermovaultsystems.com",
+    "milestones": [
+      {
+        "title": "Free Consultation",
+        "date": "Oct 12, 2025",
+        "status": "completed",
+        "description": "Requirements analysis, capacity estimates, and thermal sizing calculation."
+      },
+      {
+        "title": "Site Assessment & Design [UPDATED-MILESTONE]",
+        "date": "Nov 05, 2025",
+        "status": "current",
+        "description": "CAD layout drafting and 120mm PUF panel thickness specifications map. [TEST-TRACKER]"
+      },
+      {
+        "title": "Manufacturing & Installation",
+        "date": "Est. Dec 05, 2025",
+        "status": "upcoming",
+        "description": "Assembly of Copeland Scroll compressor, piping leak checks, and wall panel joints rigging."
+      },
+      {
+        "title": "Testing & Handover",
+        "date": "Est. Dec 15, 2025",
+        "status": "upcoming",
+        "description": "Pull-down test, electric defrost testing, IoT controller calibration, and handover."
+      }
+    ]
+  },
+  {
+    "id": "project-1783363916550",
+    "name": "Automated Test Project 999",
+    "clientName": "Automated Test Client",
+    "clientEmail": "info@thermovaultsystems.com",
+    "milestones": [
+      {
+        "title": "Free Consultation",
+        "date": "Oct 12, 2025",
+        "status": "completed",
+        "description": "Requirements analysis, capacity estimates, and thermal sizing calculation."
+      },
+      {
+        "title": "Site Assessment & Design [UPDATED-MILESTONE]",
+        "date": "Nov 05, 2025",
+        "status": "current",
+        "description": "CAD layout drafting and 120mm PUF panel thickness specifications map. [TEST-TRACKER]"
+      },
+      {
+        "title": "Manufacturing & Installation",
+        "date": "Est. Dec 05, 2025",
+        "status": "upcoming",
+        "description": "Assembly of Copeland Scroll compressor, piping leak checks, and wall panel joints rigging."
+      },
+      {
+        "title": "Testing & Handover",
+        "date": "Est. Dec 15, 2025",
+        "status": "upcoming",
+        "description": "Pull-down test, electric defrost testing, IoT controller calibration, and handover."
+      }
+    ]
+  },
+  {
+    "id": "project-1783364681190",
+    "name": "Automated Test Project 999",
+    "clientName": "Automated Test Client",
+    "clientEmail": "info@thermovaultsystems.com",
+    "milestones": [
+      {
+        "title": "Free Consultation",
+        "date": "Oct 12, 2025",
+        "status": "completed",
+        "description": "Requirements analysis, capacity estimates, and thermal sizing calculation."
+      },
+      {
+        "title": "Site Assessment & Design [UPDATED-MILESTONE]",
+        "date": "Nov 05, 2025",
+        "status": "current",
+        "description": "CAD layout drafting and 120mm PUF panel thickness specifications map. [TEST-TRACKER]"
+      },
+      {
+        "title": "Manufacturing & Installation",
+        "date": "Est. Dec 05, 2025",
+        "status": "upcoming",
+        "description": "Assembly of Copeland Scroll compressor, piping leak checks, and wall panel joints rigging."
+      },
+      {
+        "title": "Testing & Handover",
+        "date": "Est. Dec 15, 2025",
+        "status": "upcoming",
+        "description": "Pull-down test, electric defrost testing, IoT controller calibration, and handover."
+      }
+    ]
+  },
+  {
+    "id": "project-1783365355025",
+    "name": "Automated Test Project 999",
+    "clientName": "Automated Test Client",
+    "clientEmail": "info@thermovaultsystems.com",
+    "milestones": [
+      {
+        "title": "Free Consultation",
+        "date": "Oct 12, 2025",
+        "status": "completed",
+        "description": "Requirements analysis, capacity estimates, and thermal sizing calculation."
+      },
+      {
+        "title": "Site Assessment & Design [UPDATED-MILESTONE]",
+        "date": "Nov 05, 2025",
+        "status": "current",
+        "description": "CAD layout drafting and 120mm PUF panel thickness specifications map. [TEST-TRACKER]"
+      },
+      {
+        "title": "Manufacturing & Installation",
+        "date": "Est. Dec 05, 2025",
+        "status": "upcoming",
+        "description": "Assembly of Copeland Scroll compressor, piping leak checks, and wall panel joints rigging."
+      },
+      {
+        "title": "Testing & Handover",
+        "date": "Est. Dec 15, 2025",
+        "status": "upcoming",
+        "description": "Pull-down test, electric defrost testing, IoT controller calibration, and handover."
+      }
+    ]
+  }
+]
