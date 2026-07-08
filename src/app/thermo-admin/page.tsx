@@ -39,7 +39,8 @@ import {
   Users,
   ShoppingCart,
   ShieldCheck,
-  ChevronDown
+  ChevronDown,
+  Menu
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -130,6 +131,9 @@ interface PageData {
 }
 
 export default function AdminDashboard() {
+  // Mobile responsive layout states
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
   // Passcode gate state
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [passcode, setPasscode] = useState("");
@@ -890,17 +894,55 @@ export default function AdminDashboard() {
         )}
       </AnimatePresence>
 
+      {/* Mobile Top Header Bar */}
+      <header className="md:hidden flex items-center justify-between px-6 py-4 border-b border-white/10 bg-[#081a2f]/80 backdrop-blur-md z-30 w-full shrink-0">
+        <div className="flex items-center gap-3">
+          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-white shadow-md relative">
+            <Image src="/images/logo.png" alt="ThermoVault System Logo" fill className="object-contain p-1" />
+          </div>
+          <div>
+            <div className="text-xs font-black text-white leading-none">ThermoVault</div>
+            <div className="text-[9px] text-blue-400 font-mono tracking-wider uppercase mt-0.5">Admin Console</div>
+          </div>
+        </div>
+        <button
+          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          className="p-2 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 text-white cursor-pointer active:scale-95 transition-all"
+          aria-label="Toggle Menu"
+        >
+          {isMobileMenuOpen ? <X className="h-4.5 w-4.5" /> : <Menu className="h-4.5 w-4.5" />}
+        </button>
+      </header>
+
+      {/* Backdrop overlay for mobile menu */}
+      <div 
+        className={`fixed inset-0 bg-black/60 backdrop-blur-sm z-30 transition-opacity duration-300 md:hidden ${
+          isMobileMenuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+        }`} 
+        onClick={() => setIsMobileMenuOpen(false)} 
+      />
+
       {/* Sidebar Admin Menu */}
-      <aside className="w-full md:w-64 border-b md:border-b-0 md:border-r border-white/10 glass bg-[#081a2f]/60 backdrop-blur-xl p-6 shrink-0 flex flex-col justify-between z-10 relative">
+      <aside className={`fixed top-0 bottom-0 left-0 z-40 w-72 border-r border-white/10 glass bg-[#081a2f]/95 backdrop-blur-xl p-6 shrink-0 flex flex-col justify-between overflow-y-auto transition-transform duration-300 ease-in-out md:static md:w-64 md:translate-x-0 ${
+        isMobileMenuOpen ? "translate-x-0 shadow-2xl" : "-translate-x-full"
+      }`}>
         <div className="space-y-6">
-          <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white shadow-md relative">
-              <Image src="/images/logo.png" alt="ThermoVault System Logo" fill className="object-contain p-1.5" />
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white shadow-md relative">
+                <Image src="/images/logo.png" alt="ThermoVault System Logo" fill className="object-contain p-1.5" />
+              </div>
+              <div>
+                <div className="text-sm font-extrabold text-white leading-none">ThermoVault</div>
+                <div className="text-[10px] text-blue-400 font-mono tracking-wider uppercase mt-1">Admin Console</div>
+              </div>
             </div>
-            <div>
-              <div className="text-sm font-extrabold text-white leading-none">ThermoVault</div>
-              <div className="text-[10px] text-blue-400 font-mono tracking-wider uppercase mt-1">Admin Console</div>
-            </div>
+            <button 
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="md:hidden p-1.5 rounded-lg bg-white/5 border border-white/10 hover:bg-white/10 text-slate-400 hover:text-white"
+            >
+              <X className="h-4 w-4" />
+            </button>
           </div>
 
           <div className="space-y-4">
@@ -920,7 +962,7 @@ export default function AdminDashboard() {
                   return (
                     <button
                       key={item.id}
-                      onClick={() => setActiveTab(item.id as any)}
+                      onClick={() => { setActiveTab(item.id as any); setIsMobileMenuOpen(false); }}
                       className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-xs font-bold transition-all relative group cursor-pointer ${
                         isActive 
                           ? "bg-blue-600/20 text-white border-l-2 border-blue-500 shadow-md" 
@@ -951,7 +993,7 @@ export default function AdminDashboard() {
                   return (
                     <button
                       key={item.id}
-                      onClick={() => setActiveTab(item.id as any)}
+                      onClick={() => { setActiveTab(item.id as any); setIsMobileMenuOpen(false); }}
                       className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-xs font-bold transition-all relative group cursor-pointer ${
                         isActive 
                           ? "bg-blue-600/20 text-white border-l-2 border-blue-500 shadow-md" 
@@ -981,7 +1023,7 @@ export default function AdminDashboard() {
                   return (
                     <button
                       key={item.id}
-                      onClick={() => setActiveTab(item.id as any)}
+                      onClick={() => { setActiveTab(item.id as any); setIsMobileMenuOpen(false); }}
                       className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-xs font-bold transition-all relative group cursor-pointer ${
                         isActive 
                           ? "bg-blue-600/20 text-white border-l-2 border-blue-500 shadow-md" 
@@ -1408,7 +1450,8 @@ export default function AdminDashboard() {
             </div>
 
             <div className="rounded-2xl glass border border-white/10 overflow-hidden shadow-neon-glow">
-              <table className="w-full text-left border-collapse text-xs">
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse text-xs">
                 <thead>
                   <tr className="border-b border-white/15 bg-white/5 text-slate-350 font-mono text-[9px] uppercase tracking-wider">
                     <th className="p-4 font-semibold">Applicant Name</th>
@@ -1465,6 +1508,7 @@ export default function AdminDashboard() {
                   )}
                 </tbody>
               </table>
+              </div>
             </div>
           </div>
         )}
@@ -2263,7 +2307,8 @@ export default function AdminDashboard() {
                   </div>
 
                   <div className="rounded-2xl glass border border-white/10 overflow-hidden shadow-neon-glow">
-                    <table className="w-full text-left border-collapse text-xs">
+                    <div className="overflow-x-auto">
+                      <table className="w-full text-left border-collapse text-xs">
                       <thead>
                         <tr className="border-b border-white/15 bg-white/5 text-slate-350 font-mono text-[10px] uppercase tracking-wider">
                           <th className="p-4 font-semibold">Position Title</th>
@@ -2302,6 +2347,7 @@ export default function AdminDashboard() {
                         ))}
                       </tbody>
                     </table>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -2844,7 +2890,8 @@ export default function AdminDashboard() {
                       <div className="space-y-3 pt-2">
                         <h4 className="font-extrabold text-[#0c2340] uppercase tracking-wider text-[10px] font-mono border-b border-slate-100 pb-1.5">Milestone Status Table</h4>
                         <div className="border border-slate-200 rounded-xl overflow-hidden shadow-sm">
-                          <table className="w-full border-collapse text-left text-[11px]">
+                          <div className="overflow-x-auto">
+                            <table className="w-full border-collapse text-left text-[11px]">
                             <thead>
                               <tr className="bg-[#0c2340] text-white text-[10px]">
                                 <th className="p-3 text-center w-1/6">Phase</th>
@@ -2885,6 +2932,7 @@ export default function AdminDashboard() {
                               })}
                             </tbody>
                           </table>
+                          </div>
                         </div>
                       </div>
 

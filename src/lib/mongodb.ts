@@ -2,6 +2,32 @@ import { MongoClient, Db } from "mongodb";
 import fs from "fs";
 import path from "path";
 
+// Static imports for production bundling so Next.js includes them
+import blogsDefault from "../data/blogs.json";
+import faqsDefault from "../data/faqs.json";
+import leadsDefault from "../data/leads.json";
+import pagesDefault from "../data/pages.json";
+import projectsDefault from "../data/projects.json";
+import seoDefault from "../data/seo.json";
+import servicesDefault from "../data/services.json";
+import testimonialsDefault from "../data/testimonials.json";
+import trackerDefault from "../data/tracker.json";
+
+const defaultData: Record<string, any> = {
+  blogs: blogsDefault,
+  faqs: faqsDefault,
+  leads: leadsDefault,
+  pages: pagesDefault,
+  projects: projectsDefault,
+  seo: seoDefault,
+  services: servicesDefault,
+  testimonials: testimonialsDefault,
+  tracker: trackerDefault,
+};
+
+// In-memory cache for runtime updates in fallback mode
+const inMemoryCache: Record<string, any> = {};
+
 const MONGODB_URI = process.env.MONGODB_URI || "mongodb+srv://thermovaultsystems_db_user:eYv8RoaF7wPJmCF0@thermovautsystem.ecodna8.mongodb.net/?appName=thermovautsystem";
 const MONGODB_DB = "thermovault";
 
@@ -16,28 +42,45 @@ function getFilePath(colName: string): string {
 }
 
 function readData(colName: string): any {
+  if (inMemoryCache[colName] !== undefined) {
+    return inMemoryCache[colName];
+  }
+
   const filePath = getFilePath(colName);
   try {
-    if (!fs.existsSync(filePath)) {
-      return colName === "pages" || colName === "seo" ? {} : [];
+    if (fs.existsSync(filePath)) {
+      const data = fs.readFileSync(filePath, "utf-8");
+      if (data.trim()) {
+        inMemoryCache[colName] = JSON.parse(data);
+        return inMemoryCache[colName];
+      }
     }
-    const data = fs.readFileSync(filePath, "utf-8");
-    if (!data.trim()) {
-      return colName === "pages" || colName === "seo" ? {} : [];
-    }
-    return JSON.parse(data);
   } catch (err) {
     console.error(`Error reading mock file for collection ${colName}:`, err);
-    return colName === "pages" || colName === "seo" ? {} : [];
   }
+
+  const fallback = defaultData[colName];
+  if (fallback !== undefined) {
+    inMemoryCache[colName] = JSON.parse(JSON.stringify(fallback));
+    return inMemoryCache[colName];
+  }
+
+  inMemoryCache[colName] = colName === "pages" || colName === "seo" ? {} : [];
+  return inMemoryCache[colName];
 }
 
 function writeData(colName: string, data: any) {
+  inMemoryCache[colName] = data;
+
   const filePath = getFilePath(colName);
   try {
+    const dir = path.dirname(filePath);
+    if (!fs.existsSync(dir)) {
+      fs.mkdirSync(dir, { recursive: true });
+    }
     fs.writeFileSync(filePath, JSON.stringify(data, null, 2), "utf-8");
-  } catch (err) {
-    console.error(`Error writing mock file for collection ${colName}:`, err);
+  } catch (err: any) {
+    console.warn(`Could not write mock file for collection ${colName} to disk (expected in read-only production environments like Vercel):`, err.message);
   }
 }
 
@@ -162,8 +205,8 @@ export async function connectToDatabase(): Promise<{ client: MongoClient; db: Db
 
   try {
     const client = new MongoClient(MONGODB_URI, {
-      connectTimeoutMS: 1000,
-      serverSelectionTimeoutMS: 1000,
+      connectTimeoutMS: 10000,
+      serverSelectionTimeoutMS: 10000,
     });
 
     await client.connect();

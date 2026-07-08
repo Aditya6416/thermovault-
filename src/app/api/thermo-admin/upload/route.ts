@@ -29,18 +29,36 @@ export async function POST(request: Request) {
     const fileName = `${baseName}_${timestamp}${ext}`;
     const uploadDir = path.join(process.cwd(), "public/images");
     
-    // Ensure the destination images directory exists
-    await fs.mkdir(uploadDir, { recursive: true });
-    
-    const filePath = path.join(uploadDir, fileName);
-    await fs.writeFile(filePath, buffer);
+    try {
+      // Ensure the destination images directory exists
+      await fs.mkdir(uploadDir, { recursive: true });
+      
+      const filePath = path.join(uploadDir, fileName);
+      await fs.writeFile(filePath, buffer);
 
-    const publicUrl = `/images/${fileName}`;
+      const publicUrl = `/images/${fileName}`;
 
-    return NextResponse.json({
-      success: true,
-      url: publicUrl
-    });
+      return NextResponse.json({
+        success: true,
+        url: publicUrl
+      });
+    } catch (fsErr: any) {
+      console.warn("Local filesystem write failed (expected in read-only production environments like Vercel). Falling back to Base64 Data URL:", fsErr.message);
+      
+      let mimeType = "image/png";
+      if (ext === ".jpg" || ext === ".jpeg") mimeType = "image/jpeg";
+      else if (ext === ".gif") mimeType = "image/gif";
+      else if (ext === ".svg") mimeType = "image/svg+xml";
+      else if (ext === ".webp") mimeType = "image/webp";
+
+      const base64String = buffer.toString("base64");
+      const dataUrl = `data:${mimeType};base64,${base64String}`;
+
+      return NextResponse.json({
+        success: true,
+        url: dataUrl
+      });
+    }
   } catch (error: any) {
     console.error("Error in upload API:", error);
     return NextResponse.json(
