@@ -22,6 +22,7 @@ interface Article {
   readTime: string;
   summary: string;
   slug: string;
+  image?: string;
 }
 
 export default function BlogIndexPage() {
@@ -253,40 +254,53 @@ export default function BlogIndexPage() {
                   exit={{ opacity: 0, scale: 0.95 }}
                   transition={{ duration: 0.2 }}
                   key={art.slug}
-                  className="group rounded-2xl border border-slate-100 bg-white p-6 flex flex-col justify-between hover:shadow-md transition-shadow duration-300"
+                  className="group rounded-2xl border border-slate-100 bg-white flex flex-col justify-between hover:shadow-md transition-shadow duration-300 overflow-hidden"
                 >
-                  <div className="space-y-4">
-                    <div className="flex items-center gap-3 text-[9px] font-mono text-slate-400 border-b border-slate-100 pb-2">
-                      <span className="flex items-center gap-1">
-                        <Tag className="h-3 w-3 text-blue-600" />
-                        {art.type}
-                      </span>
-                      <span>•</span>
-                      <span className="flex items-center gap-1">
-                        <Clock className="h-3 w-3" />
-                        {art.readTime}
-                      </span>
-                    </div>
+                  <div>
+                    {art.image && (
+                      <div className="relative h-48 w-full overflow-hidden border-b border-slate-100 bg-slate-50">
+                        <img
+                          src={art.image}
+                          alt={art.title}
+                          className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-300"
+                        />
+                      </div>
+                    )}
+                    <div className="p-6 space-y-4">
+                      <div className="flex items-center gap-3 text-[9px] font-mono text-slate-400 border-b border-slate-100 pb-2">
+                        <span className="flex items-center gap-1">
+                          <Tag className="h-3 w-3 text-blue-600" />
+                          {art.type}
+                        </span>
+                        <span>•</span>
+                        <span className="flex items-center gap-1">
+                          <Clock className="h-3 w-3" />
+                          {art.readTime}
+                        </span>
+                      </div>
 
-                    <h3 className="text-sm font-bold text-[#0c2340] group-hover:text-blue-600 transition-colors font-display leading-snug">
-                      {art.title}
-                    </h3>
-                    <p className="text-xs text-slate-500 leading-relaxed">
-                      {art.summary}
-                    </p>
-                    <div className="text-[10px] text-blue-600 font-mono bg-blue-50/50 p-2 rounded-lg border border-blue-100/50 select-all">
-                      SEO Keyword: {art.keyword}
+                      <h3 className="text-sm font-bold text-[#0c2340] group-hover:text-blue-600 transition-colors font-display leading-snug">
+                        {art.title}
+                      </h3>
+                      <p className="text-xs text-slate-500 leading-relaxed">
+                        {art.summary}
+                      </p>
+                      <div className="text-[10px] text-blue-600 font-mono bg-blue-50/50 p-2 rounded-lg border border-blue-100/50 select-all">
+                        SEO Keyword: {art.keyword}
+                      </div>
                     </div>
                   </div>
 
-                  <div className="pt-6 mt-6 border-t border-slate-100">
-                    <Link
-                      href={`/blog/${art.slug}`}
-                      className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-500 hover:text-blue-600 transition-colors"
-                    >
-                      <span>Read Full Insight</span>
-                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                    </Link>
+                  <div className="px-6 pb-6 pt-0">
+                    <div className="border-t border-slate-100 pt-6">
+                      <Link
+                        href={`/blog/${art.slug}`}
+                        className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-500 hover:text-blue-600 transition-colors"
+                      >
+                        <span>Read Full Insight</span>
+                        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                      </Link>
+                    </div>
                   </div>
                 </motion.div>
               ))}

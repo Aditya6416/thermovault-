@@ -1,19 +1,5 @@
 [
   {
-    "technicalSpecifications": [
-      "40 kg/m^3"
-    ],
-    "industriesServed": [
-      "pharma warehouse test one two three"
-    ],
-    "title": "test",
-    "desc": "sdfewsx bhdgfwtrs bvgfr bgfre bgvfdre bvgfdre",
-    "image": "/images/tatamotors_1783364498309.png",
-    "slug": "test",
-    "icon": "Snowflake",
-    "temperatureRange": "-20 to -90"
-  },
-  {
     "title": "Modular Cold Rooms",
     "desc": "Custom-built cold rooms for any temperature ranges with PUF panels and precision engineering.",
     "image": "/images/cold_room_modular.png",

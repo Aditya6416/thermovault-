@@ -24,6 +24,8 @@ interface PostData {
   section1Body: string;
   section2Title: string;
   section2Body: string;
+  image?: string;
+  contentImage?: string;
 }
 
 const postDb: Record<string, PostData> = {
@@ -186,6 +188,17 @@ export default function BlogPostDetailPage({
               </div>
             </div>
 
+            {/* Banner Image */}
+            {post.image && (
+              <div className="relative aspect-video w-full rounded-2xl overflow-hidden border border-slate-200 shadow-sm mb-6">
+                <img
+                  src={post.image}
+                  alt={post.title}
+                  className="object-cover w-full h-full"
+                />
+              </div>
+            )}
+
             {/* Article Body */}
             <div className="prose prose-slate max-w-none text-xs sm:text-sm text-slate-600 leading-relaxed space-y-6">
               <p className="text-slate-800 font-medium leading-relaxed">
@@ -196,6 +209,17 @@ export default function BlogPostDetailPage({
                 {post.section1Title}
               </h2>
               <p>{post.section1Body}</p>
+
+              {/* Inline Content Image */}
+              {post.contentImage && (
+                <div className="relative aspect-video w-full rounded-2xl overflow-hidden border border-slate-200 shadow-sm my-6">
+                  <img
+                    src={post.contentImage}
+                    alt={`${post.title} content`}
+                    className="object-cover w-full h-full"
+                  />
+                </div>
+              )}
 
               <h2 className="text-sm font-bold text-[#0c2340] font-display uppercase tracking-wider text-blue-600 border-b border-slate-100 pb-2 pt-4">
                 {post.section2Title}

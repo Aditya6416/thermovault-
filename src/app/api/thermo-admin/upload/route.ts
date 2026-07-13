@@ -1,7 +1,13 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { NextResponse } from "next/server";
-import fs from "fs/promises";
-import path from "path";
+import { v2 as cloudinary } from "cloudinary";
+
+// Configure Cloudinary
+cloudinary.config({
+  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+  api_key: process.env.CLOUDINARY_API_KEY,
+  api_secret: process.env.CLOUDINARY_API_SECRET,
+});
 
 export async function POST(request: Request) {
   try {
@@ -18,52 +24,39 @@ export async function POST(request: Request) {
     const bytes = await file.arrayBuffer();
     const buffer = Buffer.from(bytes);
 
-    // Clean up filename to prevent path traversal and ensure web-safe names
-    const originalName = file.name;
-    const ext = path.extname(originalName).toLowerCase();
-    const baseName = path.basename(originalName, ext)
-      .toLowerCase()
-      .replace(/[^a-z0-9_-]/g, "_");
-    
-    const timestamp = Date.now();
-    const fileName = `${baseName}_${timestamp}${ext}`;
-    const uploadDir = path.join(process.cwd(), "public/images");
-    
-    try {
-      // Ensure the destination images directory exists
-      await fs.mkdir(uploadDir, { recursive: true });
-      
-      const filePath = path.join(uploadDir, fileName);
-      await fs.writeFile(filePath, buffer);
+    // Convert buffer to base64 Data URI for uploading to Cloudinary
+    const base64String = buffer.toString("base64");
+    const mimeType = file.type || "image/jpeg";
+    const dataUri = `data:${mimeType};base64,${base64String}`;
 
-      const publicUrl = `/images/${fileName}`;
+    // Upload to Cloudinary
+    const result = await new Promise<any>((resolve, reject) => {
+      cloudinary.uploader.upload(
+        dataUri,
+        {
+          folder: "thermovault",
+          resource_type: "auto",
+        },
+        (error, result) => {
+          if (error) {
+            reject(error);
+          } else {
+            resolve(result);
+          }
+        }
+      );
+    });
 
-      return NextResponse.json({
-        success: true,
-        url: publicUrl
-      });
-    } catch (fsErr: any) {
-      console.warn("Local filesystem write failed (expected in read-only production environments like Vercel). Falling back to Base64 Data URL:", fsErr.message);
-      
-      let mimeType = "image/png";
-      if (ext === ".jpg" || ext === ".jpeg") mimeType = "image/jpeg";
-      else if (ext === ".gif") mimeType = "image/gif";
-      else if (ext === ".svg") mimeType = "image/svg+xml";
-      else if (ext === ".webp") mimeType = "image/webp";
-
-      const base64String = buffer.toString("base64");
-      const dataUrl = `data:${mimeType};base64,${base64String}`;
-
-      return NextResponse.json({
-        success: true,
-        url: dataUrl
-      });
-    }
+    return NextResponse.json({
+      success: true,
+      url: result.secure_url,
+    });
   } catch (error: any) {
     console.error("Error in upload API:", error);
     return NextResponse.json(
-      { success: false, error: error.message },
+      { success: false, error: error.message || "Failed to upload to Cloudinary" },
       { status: 500 }
     );
   }
 }
+
