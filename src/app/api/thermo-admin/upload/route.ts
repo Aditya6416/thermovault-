@@ -11,6 +11,22 @@ cloudinary.config({
 
 export async function POST(request: Request) {
   try {
+    // 1. Check if Cloudinary credentials are set on the server
+    if (
+      !process.env.CLOUDINARY_CLOUD_NAME ||
+      !process.env.CLOUDINARY_API_KEY ||
+      !process.env.CLOUDINARY_API_SECRET
+    ) {
+      console.error("Cloudinary credentials are not configured in environment variables.");
+      return NextResponse.json(
+        {
+          success: false,
+          error: "Cloudinary credentials are not configured. Please add CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, and CLOUDINARY_API_SECRET to your Vercel environment variables.",
+        },
+        { status: 500 }
+      );
+    }
+
     const formData = await request.formData();
     const file = formData.get("file") as File | null;
     
@@ -21,18 +37,20 @@ export async function POST(request: Request) {
       );
     }
 
+    // 2. Limit file size to 4MB (Vercel payload limit is 4.5MB)
+    if (file.size > 4 * 1024 * 1024) {
+      return NextResponse.json(
+        { success: false, error: "File size exceeds the 4MB limit. Please upload a smaller image." },
+        { status: 400 }
+      );
+    }
+
     const bytes = await file.arrayBuffer();
     const buffer = Buffer.from(bytes);
 
-    // Convert buffer to base64 Data URI for uploading to Cloudinary
-    const base64String = buffer.toString("base64");
-    const mimeType = file.type || "image/jpeg";
-    const dataUri = `data:${mimeType};base64,${base64String}`;
-
-    // Upload to Cloudinary
+    // 3. Upload to Cloudinary using upload_stream (more efficient memory usage than base64)
     const result = await new Promise<any>((resolve, reject) => {
-      cloudinary.uploader.upload(
-        dataUri,
+      const uploadStream = cloudinary.uploader.upload_stream(
         {
           folder: "thermovault",
           resource_type: "auto",
@@ -45,6 +63,7 @@ export async function POST(request: Request) {
           }
         }
       );
+      uploadStream.end(buffer);
     });
 
     return NextResponse.json({
@@ -59,4 +78,5 @@ export async function POST(request: Request) {
     );
   }
 }
+
 
