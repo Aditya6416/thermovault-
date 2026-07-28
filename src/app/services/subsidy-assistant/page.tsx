@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import Navbar from "@/components/layout/Navbar";
+import ServiceFaqSection from "@/components/ui/ServiceFaqSection";
 import Footer from "@/components/layout/Footer";
 import { submitForm } from "@/utils/formSubmit";
 import {
@@ -766,32 +767,8 @@ export default function SubsidyAssistantServicePage() {
         </div>
       </section>
 
-      {/* FAQs */}
-      <section className="py-24 bg-white border-t border-slate-100">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-12">
-          <div className="text-center space-y-2">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-blue-600 font-mono block">
-              QUESTIONS & ANSWERS
-            </span>
-            <h2 className="text-2xl font-bold text-[#0c2340] font-display">
-              Subsidy Program FAQ
-            </h2>
-          </div>
-
-          <div className="space-y-6">
-            {faqs.map((faq, idx) => (
-              <div key={idx} className="rounded-xl border border-slate-100 p-6 bg-slate-50/50 space-y-2">
-                <h4 className="text-xs font-bold text-[#0c2340] font-display">
-                  {faq.q}
-                </h4>
-                <p className="text-[11px] text-slate-500 leading-relaxed font-body">
-                  {faq.a}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* Dynamic SEO FAQ Section */}
+      <ServiceFaqSection serviceSlug="refrigeration-consultancy" />
 
       <Footer />
     </div>

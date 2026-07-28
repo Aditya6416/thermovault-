@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import Navbar from "@/components/layout/Navbar";
+import ServiceFaqSection from "@/components/ui/ServiceFaqSection";
 import { submitForm } from "@/utils/formSubmit";
 import Footer from "@/components/layout/Footer";
 import {
@@ -949,58 +950,8 @@ export default function FruitsServicesPage() {
         </div>
       </section>
 
-      {/* Accordion FAQ Section */}
-      <section className="py-24 bg-slate-50 border-t border-slate-100 relative">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-12">
-          <div className="text-center space-y-2">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-blue-600 font-mono block">
-              HAVE QUESTIONS?
-            </span>
-            <h3 className="text-2xl font-extrabold text-[#0c2340] font-display">
-              Frequently Asked Questions
-            </h3>
-          </div>
-
-          <div className="space-y-4">
-            {faqs.map((faq, idx) => {
-              const isOpen = openFaq === idx;
-              return (
-                <div
-                  key={idx}
-                  className="rounded-2xl border border-slate-100 bg-white shadow-sm overflow-hidden transition-all duration-300"
-                >
-                  <button
-                    onClick={() => toggleFaq(idx)}
-                    className="w-full p-6 text-left flex items-center justify-between gap-4 focus:outline-none"
-                  >
-                    <span className="text-xs sm:text-sm font-bold text-[#0c2340] font-display transition-colors hover:text-blue-600">
-                      {faq.q}
-                    </span>
-                    <ChevronDown
-                      className={`h-4 w-4 text-blue-600 shrink-0 transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`}
-                    />
-                  </button>
-
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.25, ease: "easeInOut" }}
-                      >
-                        <div className="px-6 pb-6 text-xs text-slate-500 leading-relaxed font-body border-t border-slate-50 pt-4">
-                          {faq.a}
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+      {/* Dynamic SEO FAQ Section */}
+      <ServiceFaqSection serviceSlug="ripening-chambers" />
 
       {/* Bottom CTA Intake */}
       <section className="py-20 bg-[#0C2340] text-white border-t border-white/5 relative overflow-hidden">

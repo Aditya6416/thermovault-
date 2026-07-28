@@ -7,6 +7,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 
 import PerformanceFeatureBar from "@/components/layout/PerformanceFeatureBar";
+import ServiceFaqSection from "@/components/ui/ServiceFaqSection";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Snowflake,
@@ -3777,20 +3778,6 @@ export default function ServiceDetailPage({
     }
   };
 
-  const faqs = getServiceFaqs(slug);
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((item) => ({
-      "@type": "Question",
-      name: item.q,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: item.a,
-      },
-    })),
-  };
-
   const handleCallbackSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name || !phone) return;
@@ -4818,80 +4805,8 @@ export default function ServiceDetailPage({
               </div>
             </div>
 
-            {/* SEO FAQ Structured Data Schema Injection */}
-            <script
-              type="application/ld+json"
-              dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-            />
-
-            {/* Dynamic Accordion FAQ Section */}
-            <div className="space-y-6 pt-8 border-t border-white/5 text-left">
-              <div className="space-y-1.5 border-l-2 border-blue-500 pl-4 mb-6">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-blue-400 font-mono block">
-                  SEO &amp; SEARCH SUPPORT
-                </span>
-                <h2 className="text-xl sm:text-2xl font-extrabold text-white font-display uppercase tracking-tight flex items-center gap-2">
-                  <HelpCircle className="h-5 w-5 text-blue-400" />
-                  Frequently Asked Questions
-                </h2>
-              </div>
-
-              <div className="space-y-3">
-                {faqs.map((item, idx) => {
-                  const isExpanded = expandedFaqIdx === idx;
-                  return (
-                    <div
-                      key={idx}
-                      className={`rounded-2xl border transition-all duration-300 overflow-hidden text-left ${
-                        isExpanded
-                          ? "bg-[#0C2340]/80 border-blue-500/30 shadow-[0_0_15px_rgba(59, 130, 246,0.05)]"
-                          : "bg-[#0C2340]/40 border-white/5 hover:border-white/10"
-                      }`}
-                    >
-                      <button
-                        onClick={() =>
-                          setExpandedFaqIdx(isExpanded ? null : idx)
-                        }
-                        className="w-full flex items-center justify-between gap-4 p-5 text-left transition-all select-none"
-                      >
-                        <div className="flex items-center gap-3">
-                          <HelpCircle
-                            className={`h-4.5 w-4.5 shrink-0 transition-colors ${isExpanded ? "text-blue-400" : "text-slate-400"}`}
-                          />
-                          <span
-                            className={`text-xs font-bold font-display tracking-wide transition-colors ${isExpanded ? "text-blue-300" : "text-white"}`}
-                          >
-                            {item.q}
-                          </span>
-                        </div>
-                        <ChevronDown
-                          className={`h-4 w-4 transition-transform duration-300 ${
-                            isExpanded
-                              ? "rotate-180 text-blue-400"
-                              : "text-slate-400"
-                          }`}
-                        />
-                      </button>
-
-                      <AnimatePresence initial={false}>
-                        {isExpanded && (
-                          <motion.div
-                            initial={{ height: 0, opacity: 0 }}
-                            animate={{ height: "auto", opacity: 1 }}
-                            exit={{ height: 0, opacity: 0 }}
-                            transition={{ duration: 0.25, ease: "easeInOut" }}
-                          >
-                            <div className="p-5 pt-0 border-t border-white/5 text-[11px] text-slate-300 leading-relaxed font-body">
-                              {item.a}
-                            </div>
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
+            {/* Dynamic SEO & Search FAQ Section */}
+            <ServiceFaqSection serviceSlug={slug} />
 
             {/* Related Solutions (internal linking + SEO) */}
             <div className="space-y-4 pt-6 border-t border-white/5 text-left">

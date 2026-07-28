@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import Navbar from "@/components/layout/Navbar";
+import ServiceFaqSection from "@/components/ui/ServiceFaqSection";
 import { submitForm } from "@/utils/formSubmit";
 import Footer from "@/components/layout/Footer";
 import {
@@ -1038,6 +1039,9 @@ export default function DairyServicesPage() {
           </div>
         </div>
       </section>
+
+      {/* Dynamic SEO FAQ Section */}
+      <ServiceFaqSection serviceSlug="dairy-refrigeration" />
 
       {/* Footer */}
       <Footer />

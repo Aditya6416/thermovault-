@@ -1,0 +1,442 @@
+{
+  "sectionOrder": [
+    "hero",
+    "about",
+    "servicesPreview",
+    "whyChooseUs",
+    "processSection",
+    "industriesWeServe",
+    "statisticsSection",
+    "testimonials",
+    "clientsLogoSlider",
+    "certifications",
+    "gallery",
+    "faqPreview",
+    "ctaSection",
+    "footerPreview"
+  ],
+  "hero": {
+    "enabled": true,
+    "badgeText": "ENGINEERED FOR PERFORMANCE. BUILT FOR RELIABILITY.",
+    "headline": "Advanced Cold Chain &",
+    "highlightedText": "Refrigeration Solutions",
+    "subHeading": "Preserving Freshness & Powering Growth",
+    "description": "We design, build and maintain reliable cold storage systems that preserve quality, reduce loss and power your growth. Discover precision telemetry systems built for tomorrow.",
+    "primaryButtonText": "Get Free Consultation",
+    "primaryButtonUrl": "/contact",
+    "secondaryButtonText": "3D IoT Dashboard Demo",
+    "secondaryButtonUrl": "/dashboard",
+    "backgroundImage": "/images/hero_background.png",
+    "heroVideo": "",
+    "experienceCounter": "15+",
+    "projectsCounter": "500+",
+    "clientsCounter": "250+",
+    "ctaVisibility": true,
+    "trustedRibbonTitle": "TRUSTED BY LEADING ENTERPRISES ACROSS INDIA",
+    "trustedTags": [
+      "Food Processing",
+      "Dairy",
+      "Pharma",
+      "Fruits & Veg",
+      "Seafood",
+      "Retail"
+    ]
+  },
+  "about": {
+    "enabled": true,
+    "title": "Securing the Cold Chain",
+    "subtitle": "ABOUT THERMOVAULT SYSTEMS",
+    "highlightedTitle": "Ecosystem",
+    "description": "ThermoVault Systems delivers end-to-end cold chain and refrigeration solutions tailored for businesses of every size. From modular cold rooms to complete industrial refrigeration systems – we ensure quality, efficiency and long-term reliability.",
+    "image": "/images/hero.png",
+    "achievements": [
+      "Engineering Excellence with Premium Materials",
+      "Custom-Built Solutions for Specialized Sectors",
+      "Reliable Pan-India Support & Telemetry Monitoring"
+    ],
+    "mission": "To provide energy-efficient, robust cold storage infrastructure across agricultural and industrial hubs.",
+    "vision": "To lead global cold chain technology with zero food loss and IoT-driven climate intelligence.",
+    "values": "Integrity, Precision Engineering, Sustainability, Uncompromising Reliability.",
+    "statistics": [
+      { "label": "Years in Industry", "value": "15+" },
+      { "label": "Projects Delivered", "value": "500+" }
+    ],
+    "readMoreButtonText": "Learn More About Us",
+    "readMoreButtonUrl": "/about"
+  },
+  "whyChooseUs": {
+    "enabled": true,
+    "heading": "Built For Performance. Designed For Trust.",
+    "subtitle": "WHY CHOOSE US?",
+    "usps": [
+      {
+        "id": "usp-1",
+        "title": "Advanced Technology",
+        "desc": "Modern equipment for maximum performance.",
+        "icon": "Cpu",
+        "displayOrder": 1,
+        "visibility": true
+      },
+      {
+        "id": "usp-2",
+        "title": "Custom Engineering",
+        "desc": "Solutions designed as per your business needs.",
+        "icon": "Settings",
+        "displayOrder": 2,
+        "visibility": true
+      },
+      {
+        "id": "usp-3",
+        "title": "Quality Assured",
+        "desc": "Premium materials and strict quality standards.",
+        "icon": "ShieldCheck",
+        "displayOrder": 3,
+        "visibility": true
+      }
+    ],
+    "stats": [
+      { "val": "40 kg/m³", "label": "PUF Core Density" },
+      { "val": "0.022 W/mK", "label": "Thermal Conductivity" },
+      { "val": "35% - 50%", "label": "Govt Subsidy Audited" },
+      { "val": "24/7", "label": "Micro-Climate Tracking" },
+      { "val": "100%", "label": "Food-Grade Materials" }
+    ]
+  },
+  "servicesPreview": {
+    "enabled": true,
+    "heading": "Comprehensive Cold Chain Solutions",
+    "subtitle": "OUR SOLUTIONS",
+    "viewAllButtonText": "View All Services",
+    "viewAllButtonUrl": "/services",
+    "services": [
+      {
+        "id": "svc-1",
+        "slug": "modular-cold-rooms",
+        "title": "Modular Cold Rooms",
+        "shortDesc": "Pre-engineered walk-in cold storage rooms with cam-locked PUF panels.",
+        "image": "/images/hero.png",
+        "isFeatured": true,
+        "displayOrder": 1,
+        "buttonText": "Explore solutions",
+        "buttonUrl": "/services/modular-cold-rooms"
+      },
+      {
+        "id": "svc-2",
+        "slug": "refrigeration-systems",
+        "title": "Refrigeration Systems",
+        "shortDesc": "Heavy-duty industrial condensing units and evaporators.",
+        "image": "/images/refrigeration_system.png",
+        "isFeatured": true,
+        "displayOrder": 2,
+        "buttonText": "Explore solutions",
+        "buttonUrl": "/services/refrigeration-systems"
+      },
+      {
+        "id": "svc-3",
+        "slug": "mushroom-saffron-cultivation",
+        "title": "Mushroom & Saffron Cultivation",
+        "shortDesc": "Precision indoor climate chambers with automated CO2, lighting and RH control.",
+        "image": "/images/mushroom_saffron_cultivation.png",
+        "isFeatured": true,
+        "displayOrder": 3,
+        "buttonText": "Explore solutions",
+        "buttonUrl": "/services/mushroom-saffron-cultivation"
+      },
+      {
+        "id": "svc-4",
+        "slug": "ripening-chambers",
+        "title": "Fruits Ripening Chambers",
+        "shortDesc": "Controlled atmosphere chambers for uniform ripening of fruits.",
+        "image": "/images/ripening_chamber.png",
+        "isFeatured": true,
+        "displayOrder": 4,
+        "buttonText": "Explore solutions",
+        "buttonUrl": "/services/fruits-vegetables"
+      },
+      {
+        "id": "svc-5",
+        "slug": "blast-chillers",
+        "title": "Blast Chillers & Freezers",
+        "shortDesc": "Rapid pull-down freezing plants reaching -40°C in short cycles.",
+        "image": "/images/blast_chiller.png",
+        "isFeatured": true,
+        "displayOrder": 5,
+        "buttonText": "Explore solutions",
+        "buttonUrl": "/services/blast-chillers"
+      },
+      {
+        "id": "svc-6",
+        "slug": "amc",
+        "title": "AMC & Preventive Maintenance",
+        "shortDesc": "24/7 technical field support and telemetry diagnostics.",
+        "image": "/images/amc_maintenance.png",
+        "isFeatured": true,
+        "displayOrder": 6,
+        "buttonText": "Explore solutions",
+        "buttonUrl": "/services/amc"
+      }
+    ]
+  },
+  "processSection": {
+    "enabled": true,
+    "heading": "Our Proven Project Workflow",
+    "subtitle": "HOW WE WORK",
+    "steps": [
+      {
+        "id": "step-1",
+        "stepNumber": 1,
+        "title": "Consultation & Heat Load Analysis",
+        "description": "We analyze product mass, ambient thermal conditions, and target room temperatures to size equipment precisely.",
+        "icon": "MessageSquare",
+        "order": 1
+      },
+      {
+        "id": "step-2",
+        "stepNumber": 2,
+        "title": "Custom CAD & DPR Design",
+        "description": "Our engineers draft 3D panel layouts and equipment specifications matching NHB & NABARD subsidy guidelines.",
+        "icon": "FileSpreadsheet",
+        "order": 2
+      },
+      {
+        "id": "step-3",
+        "stepNumber": 3,
+        "title": "Precision Panel Erection",
+        "description": "High-density PUF panels with tongue-and-groove joint cam locks are installed with airtight vapor barriers.",
+        "icon": "Settings",
+        "order": 3
+      },
+      {
+        "id": "step-4",
+        "stepNumber": 4,
+        "title": "Commissioning & IoT Setup",
+        "description": "System pull-down tests, leak checks, and IoT telemetry calibration ensure immediate production readiness.",
+        "icon": "Zap",
+        "order": 4
+      }
+    ]
+  },
+  "industriesWeServe": {
+    "enabled": true,
+    "heading": "Industries We Serve",
+    "subtitle": "SECTOR SPECIALISATION",
+    "industries": [
+      {
+        "id": "ind-1",
+        "title": "Dairy & Milk Derivatives",
+        "description": "Paneer, curd, butter and raw milk chilling rooms.",
+        "icon": "Snowflake",
+        "image": "/images/dairy_product_cold_room.png",
+        "order": 1,
+        "visibility": true
+      },
+      {
+        "id": "ind-2",
+        "title": "Pharmaceuticals & Healthcare",
+        "description": "Validated 2°C to 8°C sterile vaccine and lab storage.",
+        "icon": "ShieldCheck",
+        "image": "/images/industry_pharma.png",
+        "order": 2,
+        "visibility": true
+      },
+      {
+        "id": "ind-3",
+        "title": "Horticulture & Fruits",
+        "description": "Multi-chamber cold warehouses for bananas, mangoes & apples.",
+        "icon": "Activity",
+        "image": "/images/ripening_chamber.png",
+        "order": 3,
+        "visibility": true
+      },
+      {
+        "id": "ind-4",
+        "title": "Seafood & Marine Exports",
+        "description": "-25°C deep freeze storage and flake ice plants.",
+        "icon": "Thermometer",
+        "image": "/images/ice_flake_machine.png",
+        "order": 4,
+        "visibility": true
+      }
+    ]
+  },
+  "statisticsSection": {
+    "enabled": true,
+    "heading": "Proven Track Record",
+    "subtitle": "METRICS THAT MATTER",
+    "animatedToggle": true,
+    "counters": [
+      { "id": "cnt-1", "val": "500+", "label": "Cold Storage Projects", "animated": true },
+      { "id": "cnt-2", "val": "250+", "label": "Enterprise Clients", "animated": true },
+      { "id": "cnt-3", "val": "15+", "label": "Years Experience", "animated": true },
+      { "id": "cnt-4", "val": "45+", "label": "Expert Engineers", "animated": true },
+      { "id": "cnt-5", "val": "12+", "label": "States Covered", "animated": true }
+    ]
+  },
+  "testimonials": {
+    "enabled": true,
+    "heading": "Trusted By Industry Leaders",
+    "subtitle": "CLIENT FEEDBACK",
+    "testimonials": [
+      {
+        "id": "t-1",
+        "name": "Suresh Yadav",
+        "company": "Dairy & Milk Processing Plant, Pune",
+        "designation": "Managing Director",
+        "review": "ThermoVault installed a state-of-the-art milk chilling and cold storage system for our 20,000 LPD dairy plant. The SS-304 food-grade panels and integrated washdown system exceeded every expectation.",
+        "rating": 5,
+        "photo": "/images/logo.png",
+        "featured": true,
+        "status": "published"
+      },
+      {
+        "id": "t-2",
+        "name": "Priya Iyer",
+        "company": "Pharma Logistics, Chennai",
+        "designation": "Head of Operations",
+        "review": "We needed strict temperature-controlled storage for our pharmaceutical products at 2°C to 8°C. ThermoVault delivered a validated cold room with digital monitoring and alarm systems.",
+        "rating": 5,
+        "photo": "/images/logo.png",
+        "featured": true,
+        "status": "published"
+      }
+    ]
+  },
+  "clientsLogoSlider": {
+    "enabled": true,
+    "heading": "Trusted Partners & Clients",
+    "clients": [
+      {
+        "id": "c-1",
+        "name": "Karnataka Milk Federation",
+        "logo": "/images/logo.png",
+        "websiteUrl": "#",
+        "displayOrder": 1,
+        "visibility": true
+      },
+      {
+        "id": "c-2",
+        "name": "Chennai Seaport Fisheries",
+        "logo": "/images/logo.png",
+        "websiteUrl": "#",
+        "displayOrder": 2,
+        "visibility": true
+      }
+    ]
+  },
+  "certifications": {
+    "enabled": true,
+    "heading": "Quality & Regulatory Certifications",
+    "subtitle": "COMPLIANCE STANDARDS",
+    "certifications": [
+      {
+        "id": "cert-1",
+        "name": "ISO 9001:2015 Certified",
+        "description": "Quality Management Systems for Industrial Cold Storage Erection.",
+        "certificateImage": "/images/logo.png",
+        "issueDate": "2023-01-15",
+        "visibility": true
+      },
+      {
+        "id": "cert-2",
+        "name": "NHB & MIDH Empanelled Supplier",
+        "description": "Authorized capital subsidy vendor for Horticulture Cold Chains.",
+        "certificateImage": "/images/logo.png",
+        "issueDate": "2024-05-10",
+        "visibility": true
+      }
+    ]
+  },
+  "gallery": {
+    "enabled": true,
+    "heading": "Project Showcase Gallery",
+    "subtitle": "RECENT INSTALLATIONS",
+    "items": [
+      {
+        "id": "gal-1",
+        "title": "Modular Cold Room Assembly",
+        "image": "/images/hero.png",
+        "category": "cold-storage",
+        "altText": "Modular cold room panel installation",
+        "caption": "100 MT Modular Cold Storage Facility in Nashik",
+        "featured": true,
+        "order": 1
+      },
+      {
+        "id": "gal-2",
+        "title": "Industrial Condensing Plant",
+        "image": "/images/refrigeration_system.png",
+        "category": "machinery",
+        "altText": "Bitzer multi-compressor condensing rack",
+        "caption": "Dual circuit industrial refrigeration plant",
+        "featured": true,
+        "order": 2
+      }
+    ]
+  },
+  "faqPreview": {
+    "enabled": true,
+    "heading": "Frequently Asked Questions",
+    "subtitle": "ENGINEERING & SERVICE FAQS",
+    "maxFaqs": 5,
+    "viewAllButtonText": "View All FAQs",
+    "viewAllButtonUrl": "/contact",
+    "selectedFaqIds": []
+  },
+  "ctaSection": {
+    "enabled": true,
+    "heading": "Ready to Preservate Quality & Power Your Cold Chain?",
+    "description": "Contact our senior refrigeration engineers today for custom CAD layout designs, heat load calculations, and NHB capital subsidy guidance.",
+    "primaryButtonText": "Schedule Technical Consultation",
+    "primaryButtonUrl": "/contact",
+    "secondaryButtonText": "Download Product Brochure",
+    "secondaryButtonUrl": "/contact",
+    "backgroundImage": "/images/hero_background.png",
+    "backgroundColor": "#0C2340"
+  },
+  "footerPreview": {
+    "companyDescription": "ThermoVault Systems is India's leading cold storage manufacturer, providing custom-built modular cold rooms, industrial refrigeration plants, ripening chambers, and IoT telemetry solutions.",
+    "quickLinks": [
+      { "label": "About Us", "url": "/about" },
+      { "label": "Services", "url": "/services" },
+      { "label": "Projects", "url": "/projects" },
+      { "label": "Subsidy Guidance", "url": "/subsidy" },
+      { "label": "Contact Us", "url": "/contact" }
+    ],
+    "contactEmail": "info@thermovaultsystems.com",
+    "contactPhone": "+91 98765 43210",
+    "contactAddress": "MIDC Industrial Area, Chakan, Pune, Maharashtra 410501",
+    "socialLinks": [
+      { "platform": "LinkedIn", "url": "https://linkedin.com" },
+      { "platform": "Twitter", "url": "https://twitter.com" },
+      { "platform": "Facebook", "url": "https://facebook.com" }
+    ],
+    "copyright": "© 2026 ThermoVault Systems. All Rights Reserved."
+  },
+  "globalSettings": {
+    "primaryColor": "#0C2340",
+    "secondaryColor": "#2563EB",
+    "accentColor": "#06B6D4",
+    "fontFamily": "Inter, sans-serif",
+    "borderRadius": "12px",
+    "buttonStyle": "rounded",
+    "containerWidth": "max-w-7xl",
+    "animationToggle": true,
+    "darkModeToggle": true
+  },
+  "seoSettings": {
+    "metaTitle": "ThermoVault Systems | Advanced Cold Chain & Industrial Refrigeration",
+    "metaDescription": "Leading manufacturer of modular cold rooms, industrial refrigeration plants, fruits ripening chambers, and clean rooms. Pan-India support & telemetry.",
+    "keywords": [
+      "cold storage manufacturer",
+      "modular cold room",
+      "industrial refrigeration system",
+      "mushroom saffron cultivation chamber",
+      "ripening chamber india",
+      "NHB subsidy cold store"
+    ],
+    "canonicalUrl": "https://thermovaultsystems.com",
+    "openGraphImage": "/images/hero_background.png",
+    "twitterCard": "summary_large_image",
+    "schemaJsonLd": "{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"ThermoVault Systems\",\"url\":\"https://thermovaultsystems.com\",\"logo\":\"https://thermovaultsystems.com/images/logo.png\"}"
+  }
+}

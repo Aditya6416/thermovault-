@@ -1,0 +1,82 @@
+{
+  "headerButtonText": "Upcoming Facilities",
+  "headerButtonUrl": "/upcoming-facilities",
+  "headerButtonEnabled": true,
+  "pageTitle": "Upcoming Cold Chain Facilities",
+  "pageSubtitle": "EXPANSION & INFRASTRUCTURE PIPELINE",
+  "pageDescription": "Explore ThermoVault's state-of-the-art cold storage hubs, controlled atmosphere depots, and pharma sterile chambers under construction across major industrial hubs.",
+  "facilities": [
+    {
+      "id": "fac-1",
+      "name": "Chakan Mega Cold Storage & Logistics Hub",
+      "location": "Chakan MIDC Phase 2, Pune, Maharashtra",
+      "capacity": "10,000 MT / 2,500 TR",
+      "expectedDate": "Q3 2026",
+      "status": "Under Construction",
+      "description": "Multi-temperature multi-chamber mega facility engineered for high-velocity FMCG, dairy derivatives, and fresh export produce with automated dock shelters.",
+      "features": [
+        "Solar-Powered 500 kW Rooftop Grid",
+        "Ammonia-CO2 Cascade Eco Refrigeration",
+        "24/7 Wireless Telemetry & Thermal Alarm Grid",
+        "12 Automated Sealed Loading Docks"
+      ],
+      "image": "/images/hero.png",
+      "displayOrder": 1,
+      "isPublished": true
+    },
+    {
+      "id": "fac-2",
+      "name": "Nashik Controlled Atmosphere Horticulture Depot",
+      "location": "Talegaon Dabhade / Nashik Highway, Maharashtra",
+      "capacity": "5,000 MT (CA Chambers)",
+      "expectedDate": "Q4 2026",
+      "status": "Under Construction",
+      "description": "Specialized controlled atmosphere (CA) ripening and cold storage depot designed for grape, onion, and pomegranates export preservation.",
+      "features": [
+        "O2 & CO2 Precision Scrubber Systems",
+        "Ultrasonic Micro-Drop Humidification",
+        "Ethylene Gas Dosing Controllers",
+        "NABARD & NHB 35% Capital Subsidy Approved"
+      ],
+      "image": "/images/ripening_chamber.png",
+      "displayOrder": 2,
+      "isPublished": true
+    },
+    {
+      "id": "fac-3",
+      "name": "Talegaon Pharma Sterile Cold Vault",
+      "location": "Talegaon Floriculture Park, Pune",
+      "capacity": "2,000 MT (2°C to 8°C & -20°C Vault)",
+      "expectedDate": "Q1 2027",
+      "status": "Planning Phase",
+      "description": "ISO Class 7 sterile pharma cold room engineered with continuous 21 CFR Part 11 compliant digital logging for vaccine and biologic storage.",
+      "features": [
+        "SS-304 Antibacterial Flush Panels",
+        "Redundant N+1 Scroll Compressor Grid",
+        "Interlocked Magnetic Airlock Entry",
+        "SMS & Email Telemetry Emergency Alerts"
+      ],
+      "image": "/images/industry_pharma.png",
+      "displayOrder": 3,
+      "isPublished": true
+    },
+    {
+      "id": "fac-4",
+      "name": "Ratnagiri Seafood Blast Freezing Depot",
+      "location": "Ratnagiri Seaport MIDC, Maharashtra",
+      "capacity": "30 TPD Blast Freezing / 3,000 MT Storage",
+      "expectedDate": "Q2 2027",
+      "status": "Commissioning",
+      "description": "High-capacity Marine blast freezing and sub-zero storage plant engineered for export-grade prawn, fish fillet, and surimi processing.",
+      "features": [
+        "-45°C Ultra-Low Blast Freezing Tunnels",
+        "Pre-Insulated Stainless Steel Chequered Flooring",
+        "Dry Flake Ice Plant Integration",
+        "Corrosion-Resistant Salt-Spray Coated Condensers"
+      ],
+      "image": "/images/ice_flake_machine.png",
+      "displayOrder": 4,
+      "isPublished": true
+    }
+  ]
+}

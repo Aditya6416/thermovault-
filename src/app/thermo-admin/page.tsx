@@ -4,9 +4,13 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import FaqManagementModule from "@/components/admin/FaqManagementModule";
+import HomepageManagerModule from "@/components/admin/HomepageManagerModule";
+import UpcomingFacilitiesManager from "@/components/admin/UpcomingFacilitiesManager";
 import { 
   Lock, 
   LayoutDashboard, 
+  Building2,
   FileText, 
   Settings, 
   Image as ImageIcon, 
@@ -157,7 +161,7 @@ export default function AdminDashboard() {
   const [loading, setLoading] = useState(true);
   const [isSavingTracker, setIsSavingTracker] = useState(false);
   const [activeTab, setActiveTab] = useState<
-    "overview" | "leads" | "consultations" | "subsidy" | "blogs" | "services" | "projects" | "faqs" | "testimonials" | "seo" | "internal-links" | "pages" | "tracker" | "client-updates"
+    "overview" | "homepage" | "upcoming-facilities" | "leads" | "consultations" | "subsidy" | "blogs" | "services" | "projects" | "faqs" | "testimonials" | "seo" | "internal-links" | "pages" | "tracker" | "client-updates"
   >("overview");
   const [pageSubTab, setPageSubTab] = useState<"about" | "subsidy" | "careers">("about");
   const [clientUpdateMessage, setClientUpdateMessage] = useState("");
@@ -977,16 +981,22 @@ export default function AdminDashboard() {
               </nav>
             </div>
 
-            {/* Category 2: Content Management */}
+            {/* Category 2: Website CMS */}
             <div>
-              <div className="text-[9px] font-bold text-slate-500 uppercase tracking-wider px-4 mb-2 font-mono">Web Content System</div>
+              <div className="text-[9px] font-bold text-slate-500 uppercase tracking-wider px-4 mb-2 font-mono">Website CMS</div>
               <nav className="space-y-1">
                 {[
-                  { id: "blogs", label: "Manage Blogs", icon: FileText },
-                  { id: "services", label: "Manage Services", icon: Layers },
-                  { id: "projects", label: "Manage Projects", icon: ImageIcon },
-                  { id: "pages", label: "Static Copy & Jobs", icon: Briefcase },
-                  { id: "tracker", label: "Public Project Tracker", icon: Milestone },
+                  { id: "overview", label: "Dashboard", icon: LayoutDashboard },
+                  { id: "homepage", label: "Homepage", icon: LayoutDashboard },
+                  { id: "upcoming-facilities", label: "Upcoming Facilities", icon: Building2 },
+                  { id: "services", label: "Services", icon: Layers },
+                  { id: "faqs", label: "FAQ", icon: HelpCircle },
+                  { id: "testimonials", label: "Testimonials", icon: Star },
+                  { id: "blogs", label: "Blogs", icon: FileText },
+                  { id: "projects", label: "Gallery & Projects", icon: ImageIcon },
+                  { id: "client-updates", label: "Clients", icon: MessageSquare },
+                  { id: "consultations", label: "Contact Information", icon: Phone },
+                  { id: "seo", label: "SEO Settings", icon: Globe },
                 ].map((item) => {
                   const Icon = item.icon;
                   const isActive = activeTab === item.id;
@@ -1704,54 +1714,14 @@ export default function AdminDashboard() {
           </div>
         )}
 
-        {/* GLOBAL FAQS TAB */}
-        {activeTab === "faqs" && (
-          <div className="space-y-6">
-            <div className="flex items-center justify-between gap-4">
-              <div>
-                <h2 className="text-xl font-bold text-white font-display">Global Frequently Asked Questions</h2>
-                <p className="text-xs text-slate-450 mt-1">Configure the global contact FAQ database that pulls directly into public layout pages.</p>
-              </div>
-              <button
-                onClick={openAddFaq}
-                className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 hover:shadow-neon-blue text-white text-xs font-bold transition-all shadow-md active:scale-95 cursor-pointer"
-              >
-                <Plus className="h-4 w-4" />
-                <span>Add FAQ</span>
-              </button>
-            </div>
+        {/* PRODUCTION HOMEPAGE CMS MANAGER */}
+        {activeTab === "homepage" && <HomepageManagerModule />}
 
-            <div className="space-y-4">
-              {faqs.map((faq, idx) => (
-                <div key={idx} className="rounded-2xl glass p-5 flex justify-between items-start border border-white/10 hover:border-blue-500/20 transition-all text-left">
-                  <div className="space-y-2 flex-1 pr-4">
-                    <h4 className="text-xs font-bold text-white flex items-center gap-2 font-display">
-                      <span className="text-blue-400 font-mono">Q.</span>
-                      {faq.q}
-                    </h4>
-                    <p className="text-xs text-slate-400 leading-relaxed font-body pl-5">
-                      {faq.a}
-                    </p>
-                  </div>
-                  <div className="flex gap-2">
-                    <button
-                      onClick={() => openEditFaq(faq, idx)}
-                      className="p-2 rounded-lg border border-white/10 bg-white/5 text-slate-400 hover:text-white hover:bg-blue-600/20 transition-all cursor-pointer"
-                    >
-                      <Edit className="h-3.5 w-3.5" />
-                    </button>
-                    <button
-                      onClick={() => handleDeleteFaq(idx)}
-                      className="p-2 rounded-lg border border-red-500/10 bg-red-950/20 text-red-400 hover:text-white hover:bg-red-655 transition-all cursor-pointer"
-                    >
-                      <Trash2 className="h-3.5 w-3.5" />
-                    </button>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
+        {/* PRODUCTION UPCOMING FACILITIES MANAGER */}
+        {activeTab === "upcoming-facilities" && <UpcomingFacilitiesManager />}
+
+        {/* PRODUCTION FAQ MANAGEMENT MODULE */}
+        {activeTab === "faqs" && <FaqManagementModule />}
 
         {/* TESTIMONIALS TAB */}
         {activeTab === "testimonials" && (

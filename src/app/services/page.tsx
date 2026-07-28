@@ -116,6 +116,35 @@ export default function ServicesPage() {
     "/images/amc_maintenance.png",
   ];
 
+  const [upcomingButtonConfig, setUpcomingButtonConfig] = useState({
+    text: "🚀 Upcoming Facilities",
+    url: "/upcoming-facilities",
+    enabled: true,
+  });
+
+  useEffect(() => {
+    let isMounted = true;
+    async function fetchButtonConfig() {
+      try {
+        const res = await fetch("/api/facilities");
+        const json = await res.json();
+        if (isMounted && json.success && json.data) {
+          setUpcomingButtonConfig({
+            text: json.data.headerButtonText || "🚀 Upcoming Facilities",
+            url: json.data.headerButtonUrl || "/upcoming-facilities",
+            enabled: json.data.headerButtonEnabled !== false,
+          });
+        }
+      } catch {
+        // Fallback
+      }
+    }
+    fetchButtonConfig();
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
   const handleNextProject = () => {
     setProjectIndex((prev) => (prev + 1) % projectImages.length);
   };
@@ -461,6 +490,18 @@ export default function ServicesPage() {
         <div className="absolute inset-0 cyber-grid opacity-[0.05] pointer-events-none" />
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12 relative z-10">
           <div className="text-center max-w-2xl mx-auto space-y-3">
+            {upcomingButtonConfig.enabled && (
+              <div className="pb-1">
+                <Link
+                  href={upcomingButtonConfig.url || "/upcoming-facilities"}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-500 hover:to-blue-400 text-white font-bold text-xs shadow-lg shadow-blue-600/25 hover:scale-105 active:scale-95 transition-all cursor-pointer font-display tracking-wide border border-blue-400/30"
+                >
+                  <Sparkles className="h-3.5 w-3.5 text-cyan-300 animate-spin-slow" />
+                  <span>{upcomingButtonConfig.text || "🚀 Upcoming Facilities"}</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+            )}
             <span className="text-[10px] font-bold uppercase tracking-wider text-blue-600 font-mono block">
               INDUSTRIES WE SERVE
             </span>
