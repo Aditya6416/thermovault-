@@ -52,6 +52,28 @@
       transform: translateX(0);
     }
   }
+
+  --max-width-container: 1280px;
+  --animate-marquee: marquee var(--duration) linear infinite;
+  --animate-marquee-right: marquee-right-anim var(--duration) linear infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(calc(-100% - var(--gap)));
+    }
+  }
+
+  @keyframes marquee-right-anim {
+    from {
+      transform: translateX(calc(-100% - var(--gap)));
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
 }
 
 :root {
@@ -302,4 +324,12 @@ h2 {
     top: 100%;
     opacity: 0.3;
   }
+}
+
+.animate-marquee-right {
+  animation: marquee-right-anim var(--duration, 40s) linear infinite;
+}
+
+.animate-marquee {
+  animation: marquee var(--duration, 40s) linear infinite;
 }

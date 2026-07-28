@@ -28,6 +28,7 @@ import {
   Thermometer,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { TestimonialsSection } from "@/components/ui/testimonials-with-marquee";
 
 interface ProjectItem {
   title: string;
@@ -260,17 +261,9 @@ export default function ProjectsPage() {
     loadTestimonials();
   }, []);
 
-  const [carouselIndex, setCarouselIndex] = useState(0);
-  const [carouselPaused, setCarouselPaused] = useState(false);
 
-  // Auto-advance carousel every 4 seconds
-  useEffect(() => {
-    if (carouselPaused || testimonials.length <= 1) return;
-    const timer = setInterval(() => {
-      setCarouselIndex((prev) => (prev + 1) % testimonials.length);
-    }, 4000);
-    return () => clearInterval(timer);
-  }, [carouselPaused, testimonials.length]);
+
+
 
 
   // Dynamic filter counters
@@ -579,176 +572,21 @@ export default function ProjectsPage() {
         )}
       </AnimatePresence>
 
-      {/* Testimonials Carousel */}
-      <section
-        className="py-24 relative overflow-hidden"
-        style={{ background: "linear-gradient(135deg, #071628 0%, #0C2340 60%, #0d2d54 100%)" }}
-      >
-        {/* Decorative orbs */}
-        <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-blue-500/5 rounded-full -translate-x-1/2 -translate-y-1/2 pointer-events-none blur-3xl" />
-        <div className="absolute bottom-0 right-0 w-96 h-96 bg-blue-400/5 rounded-full translate-x-1/2 translate-y-1/2 pointer-events-none blur-3xl" />
-
-        <div className="mx-auto max-w-4xl px-6 sm:px-8 lg:px-10 relative z-10">
-
-          {/* Section Header */}
-          <div className="text-center mb-16">
-            <div className="inline-flex items-center gap-2 bg-blue-500/10 border border-blue-400/20 rounded-full px-4 py-1.5 mb-5">
-              <Star className="h-3 w-3 fill-blue-400 text-transparent" />
-              <span className="text-[10px] font-bold uppercase tracking-widest text-blue-400 font-mono">
-                Client Testimonials
-              </span>
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-white font-display mb-3">
-              Trusted by Businesses <span className="text-blue-400">Across India</span>
-            </h2>
-            <p className="text-sm text-slate-400 max-w-lg mx-auto leading-relaxed">
-              From dairy farms to pharmaceutical logistics — our clients trust ThermoVault for precision cold chain engineering.
-            </p>
-          </div>
-
-          {/* Carousel */}
-          {testimonials.length > 0 && (
-            <div
-              className="flex flex-col gap-8"
-              onMouseEnter={() => setCarouselPaused(true)}
-              onMouseLeave={() => setCarouselPaused(false)}
-            >
-              {/* Card area */}
-              <div className="overflow-hidden">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={carouselIndex}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -20 }}
-                    transition={{ duration: 0.38, ease: "easeOut" }}
-                  >
-                    <div
-                      className="rounded-2xl p-8 sm:p-10"
-                      style={{
-                        background: "rgba(255,255,255,0.04)",
-                        border: "1px solid rgba(255,255,255,0.1)",
-                        boxShadow: "0 25px 50px -12px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.06)"
-                      }}
-                    >
-                      {/* Stars row */}
-                      <div className="flex items-center gap-1 mb-6">
-                        {[...Array(testimonials[carouselIndex]?.rating || 5)].map((_, i) => (
-                          <Star key={i} className="h-5 w-5 fill-amber-400 text-transparent" />
-                        ))}
-                        <span className="ml-2 text-[10px] text-amber-400/70 font-mono font-bold">
-                          {testimonials[carouselIndex]?.rating || 5}.0
-                        </span>
-                      </div>
-
-                      {/* Large opening quote */}
-                      <div className="relative">
-                        <span
-                          className="absolute -top-4 -left-2 text-7xl font-serif leading-none select-none"
-                          style={{ color: "rgba(96,165,250,0.15)" }}
-                        >
-                          &ldquo;
-                        </span>
-                        <p className="relative text-base sm:text-xl text-slate-100 leading-relaxed font-light pl-6">
-                          {testimonials[carouselIndex]?.testimonial || testimonials[carouselIndex]?.quote}
-                        </p>
-                      </div>
-
-                      {/* Divider */}
-                      <div className="my-8 h-px bg-white/10" />
-
-                      {/* Author */}
-                      <div className="flex items-center gap-4">
-                        <div
-                          className="relative h-14 w-14 rounded-full shrink-0 overflow-hidden"
-                          style={{ border: "2px solid rgba(96,165,250,0.4)", background: "#071628" }}
-                        >
-                          <Image
-                            src={testimonials[carouselIndex]?.photo || "/images/logo.png"}
-                            alt={testimonials[carouselIndex]?.name || "Client"}
-                            fill
-                            className="object-cover"
-                          />
-                        </div>
-                        <div className="flex-1 min-w-0">
-                          <p className="text-base font-bold text-white truncate">
-                            {testimonials[carouselIndex]?.name}
-                          </p>
-                          <p className="text-xs text-blue-300 font-mono mt-0.5 truncate">
-                            {testimonials[carouselIndex]?.company || testimonials[carouselIndex]?.role}
-                          </p>
-                        </div>
-                        <div className="shrink-0 hidden sm:flex items-center gap-1.5 bg-green-500/10 border border-green-500/20 rounded-full px-3 py-1">
-                          <div className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
-                          <span className="text-[9px] font-bold text-green-400 uppercase tracking-wider font-mono">Verified</span>
-                        </div>
-                      </div>
-                    </div>
-                  </motion.div>
-                </AnimatePresence>
-              </div>
-
-              {/* Progress bar */}
-              <div className="w-full h-[3px] bg-white/10 rounded-full overflow-hidden">
-                <motion.div
-                  key={`progress-${carouselIndex}`}
-                  className="h-full rounded-full"
-                  style={{ background: "linear-gradient(90deg, #3b82f6, #60a5fa)" }}
-                  initial={{ width: "0%" }}
-                  animate={{ width: "100%" }}
-                  transition={{ duration: carouselPaused ? 0 : 4, ease: "linear" }}
-                />
-              </div>
-
-              {/* Controls: Prev | Dots | Next */}
-              <div className="flex items-center justify-between gap-4">
-                <button
-                  onClick={() => setCarouselIndex((prev) => (prev - 1 + testimonials.length) % testimonials.length)}
-                  className="flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white transition-all active:scale-95"
-                  style={{ background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.12)" }}
-                  aria-label="Previous"
-                >
-                  <ChevronLeft className="h-4 w-4" />
-                  <span className="hidden sm:inline">Previous</span>
-                </button>
-
-                <div className="flex items-center gap-2.5">
-                  {testimonials.map((_, idx) => (
-                    <button
-                      key={idx}
-                      onClick={() => setCarouselIndex(idx)}
-                      aria-label={`Go to ${idx + 1}`}
-                      className={`rounded-full transition-all duration-300 ${
-                        idx === carouselIndex
-                          ? "w-10 h-2.5 bg-blue-400"
-                          : "w-2.5 h-2.5 hover:bg-white/50"
-                      }`}
-                      style={idx !== carouselIndex ? { background: "rgba(255,255,255,0.2)" } : {}}
-                    />
-                  ))}
-                </div>
-
-                <button
-                  onClick={() => setCarouselIndex((prev) => (prev + 1) % testimonials.length)}
-                  className="flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white transition-all active:scale-95"
-                  style={{ background: "rgba(59,130,246,0.2)", border: "1px solid rgba(96,165,250,0.3)" }}
-                  aria-label="Next"
-                >
-                  <span className="hidden sm:inline">Next</span>
-                  <ChevronRight className="h-4 w-4" />
-                </button>
-              </div>
-
-              {/* Counter */}
-              <div className="text-center">
-                <span className="text-[11px] font-mono text-slate-500">
-                  {carouselIndex + 1} / {testimonials.length}
-                </span>
-              </div>
-            </div>
-          )}
-        </div>
-      </section>
+      {/* Testimonials Section */}
+      <TestimonialsSection
+        title="Trusted by Businesses Across India"
+        description="From dairy farms to pharmaceutical logistics — our clients trust ThermoVault for precision cold chain engineering."
+        testimonials={testimonials.map((t) => ({
+          author: {
+            name: t.name || "Client",
+            handle: t.company || t.role || "client",
+            avatar: t.photo || "/images/logo.png"
+          },
+          text: t.testimonial || t.quote || "",
+          rating: t.rating || 5,
+          verified: true
+        }))}
+      />
 
       {/* Bottom CTA Ribbon */}
       <section className="py-12 bg-[#0C2340] text-white border-t border-white/5">

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
@@ -11,17 +11,10 @@ import {
   Calendar,
   Clock,
   Terminal,
-  ChevronDown,
   CheckCircle2,
   Send,
   Sparkles,
 } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
-
-interface FaqItem {
-  q: string;
-  a: string;
-}
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -35,47 +28,7 @@ export default function ContactPage() {
   const [formSent, setFormSent] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
-  const [activeFaq, setActiveFaq] = useState<number | null>(0);
 
-  const defaultFaqs: FaqItem[] = [
-    {
-      q: "What is the minimum cold room size you install?",
-      a: "Our standard modular enclosures start from 8' x 8' x 8' (approx. 3 MT storage capacity). We can customize panel dimensions for smaller laboratory clean spaces as well.",
-    },
-    {
-      q: "How long does the installation process take?",
-      a: "Standard walk-in chambers are assembled in 7 to 10 working days once the civil level floor is ready. Large multi-chamber cold storage warehouses take 3 to 5 weeks.",
-    },
-    {
-      q: "Do you provide AMC services outside Maharashtra?",
-      a: "Yes, we support active installations across adjacent states with dedicated service engineers. We also provide remote telemetry diagnostics for real-time monitoring.",
-    },
-    {
-      q: "Can I apply for government subsidies on my project?",
-      a: "Yes. ThermoVault structures are engineered to meet NHB (National Horticulture Mission) and NABARD criteria, qualifying for back-ended capital subsidies up to 35%.",
-    },
-    {
-      q: "What refrigerant gases do your condensing plants use?",
-      a: "We design plants using eco-compliant, non-ozone depleting refrigerants such as R404A, R134a, and R448A to ensure optimal cooling performance and compliance.",
-    },
-  ];
-
-  const [faqs, setFaqs] = useState<FaqItem[]>(defaultFaqs);
-
-  useEffect(() => {
-    async function fetchFaqs() {
-      try {
-        const res = await fetch("/api/thermo-admin");
-        const json = await res.json();
-        if (json.success && json.data.faqs && json.data.faqs.length > 0) {
-          setFaqs(json.data.faqs);
-        }
-      } catch (err) {
-        console.error("Error loading FAQs:", err);
-      }
-    }
-    fetchFaqs();
-  }, []);
 
 
   const handleFormSubmit = async (e: React.FormEvent) => {
@@ -373,65 +326,7 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* Interactive FAQ Accordion Section */}
-      <section className="py-20 bg-slate-50 border-t border-slate-100">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 space-y-10">
-          <div className="text-center space-y-2">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-blue-600 font-mono">
-              FAQ
-            </span>
-            <h2 className="text-2xl font-bold text-[#0c2340] font-display">
-              Frequently Asked Questions
-            </h2>
-            <p className="text-xs text-slate-500">
-              Read quick engineering solutions to common cold room installation
-              queries.
-            </p>
-          </div>
 
-          <div className="space-y-4">
-            {faqs.map((faq, idx) => {
-              const isOpen = activeFaq === idx;
-              return (
-                <div
-                  key={idx}
-                  className="rounded-2xl border border-slate-100 bg-white overflow-hidden shadow-sm"
-                >
-                  <button
-                    onClick={() => setActiveFaq(isOpen ? null : idx)}
-                    className={`w-full flex items-center justify-between p-5 text-left text-xs font-bold transition-colors font-display ${isOpen
-                        ? "text-blue-600 bg-slate-50/50"
-                        : "text-[#0c2340] hover:bg-slate-50/30"
-                      }`}
-                  >
-                    <span>{faq.q}</span>
-                    <ChevronDown
-                      className={`h-4.5 w-4.5 text-slate-400 transition-transform duration-300 ${isOpen ? "rotate-180 text-blue-600" : ""
-                        }`}
-                    />
-                  </button>
-
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        initial={{ height: 0 }}
-                        animate={{ height: "auto" }}
-                        exit={{ height: 0 }}
-                        transition={{ duration: 0.25, ease: "easeInOut" }}
-                        className="overflow-hidden"
-                      >
-                        <div className="p-5 border-t border-slate-100 text-xs text-slate-500 leading-relaxed bg-white">
-                          {faq.a}
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
 
       {/* Footer */}
       <Footer />
